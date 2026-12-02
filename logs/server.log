@@ -1,0 +1,35 @@
+# Production Server Cluster Log - Generated 2026-11-30
+2026-11-30T08:00:01Z | web-01 | nginx | INFO | 200 | 18 | 192.168.10.14 | GET /api/v1/health
+2026-11-30T08:00:05Z | web-02 | nginx | INFO | 200 | 24 | 10.0.4.22 | GET /index.html
+2026-11-30T08:01:12Z | auth-01 | auth-service | WARN | 401 | 112 | 185.220.101.4 | Failed login attempt user=admin
+2026-11-30T08:01:14Z | auth-01 | auth-service | WARN | 401 | 108 | 185.220.101.4 | Failed login attempt user=admin
+2026-11-30T08:01:15Z | auth-01 | auth-service | WARN | 401 | 115 | 185.220.101.4 | Failed login attempt user=root
+2026-11-30T08:02:30Z | db-01 | postgres | INFO | 200 | 45 | 10.0.1.5 | Query executed: SELECT users
+2026-11-30T08:03:10Z | web-01 | nginx | INFO | 200 | 31 | 172.16.8.90 | POST /api/v1/orders
+
+2026-11-30T08:04:00Z | db-01 | postgres | WARN | 200 | 1450 | 10.0.1.5 | Slow query detected on orders_table
+2026-11-30T08:05:19Z | app-01 | payment-api | ERROR | 502 | 3005 | 192.168.10.55 | Upstream gateway timeout
+2026-11-30T08:05:22Z | app-01 | payment-api | ERROR | 503 | 2990 | 192.168.10.55 | Service unavailable: payment-processor
+2026-11-30T08:06:45Z | web-02 | nginx | INFO | 404 | 12 | 203.0.113.19 | GET /wp-admin/setup-config.php
+2026-11-30T08:07:11Z | cache-01 | redis | INFO | 200 | 3 | 10.0.2.11 | Cache HIT key=session_9981
+2026-11-30T08:08:02Z | db-01 | postgres | CRITICAL | 500 | 5010 | 10.0.1.8 | Connection pool exhausted (max=100)
+2026-11-30T08:08:05Z | app-02 | order-api | ERROR | 500 | 4890 | 10.0.1.8 | Failed to write order: DB connection refused
+2026-11-30T08:09:30Z | web-01 | nginx | INFO | 200 | 19 | 192.168.10.14 | GET /api/v1/health
+2026-11-30T08:10:15Z | auth-01 | auth-service | WARN | 401 | 110 | 185.220.101.4 | Failed login attempt user=ubuntu
+2026-11-30T08:10:18Z | auth-01 | auth-service | ERROR | 429 | 5 | 185.220.101.4 | Rate limit exceeded: IP temporarily blocked
+2026-11-30T08:11:40Z | worker-01 | celery | INFO | 200 | 320 | 10.0.3.12 | Task send_email_receipt completed
+2026-11-30T08:12:05Z | worker-01 | celery | WARN | 200 | 1850 | 10.0.3.12 | High memory usage on worker node: 84%
+2026-11-30T08:13:22Z | web-02 | nginx | INFO | 200 | 22 | 198.51.100.42 | GET /products/laptop-stand
+
+# Peak traffic window begins
+2026-11-30T08:14:00Z | web-01 | nginx | INFO | 200 | 41 | 192.168.10.88 | POST /api/v1/checkout
+2026-11-30T08:14:04Z | app-01 | payment-api | INFO | 200 | 210 | 192.168.10.88 | Payment authorized tx_id=88412
+2026-11-30T08:15:10Z | cache-01 | redis | WARN | 200 | 95 | 10.0.2.11 | Evicting keys: maxmemory limit 80% reached
+2026-11-30T08:16:33Z | db-01 | postgres | ERROR | 500 | 3200 | 10.0.1.5 | Deadlock detected on inventory_table
+2026-11-30T08:17:01Z | web-01 | nginx | INFO | 200 | 15 | 192.168.10.14 | GET /api/v1/health
+2026-11-30T08:18:45Z | app-02 | order-api | WARN | 400 | 45 | 172.16.8.90 | Invalid payload: missing postal_code
+2026-11-30T08:19:12Z | worker-01 | celery | CRITICAL | 500 | 0 | 10.0.3.12 | Worker process killed (OOMKilled)
+2026-11-30T08:20:00Z | web-02 | nginx | INFO | 200 | 28 | 10.0.4.22 | GET /pricing
+2026-11-30T08:21:19Z | auth-01 | auth-service | INFO | 200 | 88 | 192.168.10.77 | User login success user=sarah_k
+2026-11-30T08:22:50Z | db-01 | postgres | INFO | 200 | 60 | 10.0.1.5 | Auto-vacuum completed on sessions_table
+

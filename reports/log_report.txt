@@ -1,0 +1,83 @@
+----- LOG ANALYSIS REPORT -----
+Generated: Wed Dec  2 14:52:56 UTC 2026
+Log file: logs/server.log
+
+Failed login attempts: 4
+Warnings: 8
+Errors: 5
+Critical messages: 2
+
+Failed login IPs:
+185.220.101.4
+185.220.101.4
+185.220.101.4
+185.220.101.4
+
+Failed logins by IP:
+185.220.101.4 4
+
+Slow requests (response time in ms):
+ 1450 
+ 3005 
+ 2990 
+ 5010 
+ 4890 
+ 1850 
+ 3200 
+Slow request count: 7
+
+HTTP status-code counts:
+200 17
+400 1
+401 4
+404 1
+429 1
+500 4
+502 1
+503 1
+
+Valid log entries: 30
+5xx responses: 6
+
+Slowest log entry:
+2026-11-30T08:08:02Z | db-01 | postgres | CRITICAL | 500 | 5010 | 10.0.1.8 | Connection pool exhausted (max=100)
+
+----- DISK USAGE -----
+Filesystem      Size  Used Avail Use% Mounted on
+none            5.8G     0  5.8G   0% /usr/lib/modules/6.6.87.2-microsoft-standard-WSL2
+none            5.8G  4.0K  5.8G   1% /mnt/wsl
+drivers         254G  219G   35G  87% /usr/lib/wsl/drivers
+/dev/sdd       1007G  1.9G  954G   1% /
+none            5.8G   76K  5.8G   1% /mnt/wslg
+none            5.8G     0  5.8G   0% /usr/lib/wsl/lib
+rootfs          5.8G  2.7M  5.8G   1% /init
+none            5.8G  504K  5.8G   1% /run
+none            5.8G     0  5.8G   0% /run/lock
+none            5.8G     0  5.8G   0% /run/shm
+none            5.8G   76K  5.8G   1% /mnt/wslg/versions.txt
+none            5.8G   76K  5.8G   1% /mnt/wslg/doc
+C:\             254G  219G   35G  87% /mnt/c
+E:\             222G   95G  128G  43% /mnt/e
+tmpfs           1.2G   20K  1.2G   1% /run/user/1000
+
+----- MEMORY USAGE -----
+               total        used        free      shared  buff/cache   available
+Mem:            11Gi       479Mi        11Gi       3.5Mi       141Mi        11Gi
+Swap:          3.0Gi          0B       3.0Gi
+
+----- DISK WARNING -----
+Root filesystem usage is 1%
+
+----- CPU USAGE -----
+%Cpu(s):  0.0 us,  1.1 sy,  0.0 ni, 97.8 id,  1.1 wa,  0.0 hi,  0.0 si,  0.0 st 
+
+----- SYSTEM UPTIME AND LOAD -----
+ 14:52:56 up  1:00,  1 user,  load average: 0.00, 0.00, 0.00
+
+----- TOP PROCESSES BY CPU -----
+    PID COMMAND         %CPU %MEM
+    725 log_analyser.sh  6.2  0.0
+      1 systemd          0.0  0.0
+    110 systemd-udevd    0.0  0.0
+     55 systemd-journal  0.0  0.1
+    179 dbus-daemon      0.0  0.0
